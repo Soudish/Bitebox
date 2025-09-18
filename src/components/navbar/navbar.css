@@ -33,16 +33,28 @@
   transition: all 0.3s ease;
 }
 
-.nav-links li a {
+.nav-links li  {
+  cursor: pointer;
   text-decoration: none;
+  position: relative;
   color: #333;
   font-weight: 500;
-  padding: 0.5rem 0;
-  transition: color 0.2s;
+  padding: 0.25rem 0;
+  transition: color 0.3s ease;
 }
 
-.nav-links li a:hover {
-  color: #ff6600;
+.nav-links li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;                 /* tweak if you want more/less space */
+  width: 100%;
+  height: 2px;
+  background: #ff6600;
+  border-radius: 2px;
+  transform: scaleX(0);         /* start hidden */
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(.2,.9,.2,1);
 }
 
 /* Right Section */
@@ -51,7 +63,18 @@
   align-items: center;
   gap: 1.5rem;
 }
-
+.navbar-search-icon{
+  position: relative;
+}
+.navbar-search-icon .dot{
+  position: absolute;
+  min-width: 10px;
+  min-height:10px;
+  background-color: tomato;
+  border-radius: 5px;
+  top:-8px;
+  right:-8px;
+}
 .icon {
   width: 22px;
   cursor: pointer;
@@ -76,6 +99,30 @@
   font-size: 12px;
   padding: 2px 6px;
   border-radius: 50%;
+}
+.navbar .active {
+  color: #ff6600;
+  font-weight: 600;
+}
+
+.navbar .active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: #ff6600;
+  border-radius: 2px;
+
+  /* 👇 animate underline */
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.navbar .active::after {
+  transform: scaleX(1);
 }
 
 /* Button */
